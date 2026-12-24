@@ -4,7 +4,17 @@ Notiva is a responsive note-taking and AI-assisted productivity workspace built 
 
 This repository contains the frontend only. Authentication, persistence, email, image storage, authorization, and AI-provider access are handled by the separate Notiva Spring Boot API.
 
-![Notiva notes dashboard](./public/DS1.png)
+> **Related Links:** [Case Study](https://kyawkyawhsan.vercel.app/projects/notiva) · [Backend Repo](https://github.com/Kyaw-Kyaw-Sann/notiva-api)
+
+## Preview
+
+| Notes Workspace | Editor & Contextual AI Chat |
+| --- | --- |
+| ![Notiva Workspace](https://kyawkyawhsan.vercel.app/images/projects/notiva/BS2.png) | ![Notiva Editor & AI Chat](https://kyawkyawhsan.vercel.app/images/projects/notiva/BS3.png) |
+
+| Version History | AI Conversations |
+| --- | --- |
+| ![Notiva Version History](https://kyawkyawhsan.vercel.app/images/projects/notiva/BS5.png) | ![Notiva AI Conversations](https://kyawkyawhsan.vercel.app/images/projects/notiva/BS6.png) |
 
 ## Main features
 
@@ -46,7 +56,7 @@ This repository contains the frontend only. Authentication, persistence, email, 
 Browser
   -> Notiva Next.js frontend
   -> Notiva Spring Boot REST API
-  -> PostgreSQL / email / image storage / AI provider
+  -> PostgreSQL (pgvector) / email / image storage / AI provider
 ```
 
 The frontend communicates only with the Spring Boot API. It never calls Groq or another AI provider directly and must not contain database credentials, OAuth client secrets, JWT secrets, or AI API keys.
@@ -58,7 +68,7 @@ Before starting, install:
 - [Node.js](https://nodejs.org/) 20.9 or later
 - npm
 - Git
-- The Notiva Spring Boot backend, running locally on port `8080`
+- The [Notiva Spring Boot backend](https://github.com/Kyaw-Kyaw-Sann/notiva-api), running locally on port `8080`
 
 ## Clone and run locally
 
