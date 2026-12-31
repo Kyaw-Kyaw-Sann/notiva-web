@@ -42,7 +42,7 @@ export function EditorToolbar({ editor, imageUpload }: EditorToolbarProps) {
 
   return (
     <>
-      <div className="notiva-scrollbar sticky top-0 z-10 flex items-center overflow-x-auto border-b bg-background/90 px-2 py-2 shadow-sm backdrop-blur-sm" role="toolbar" aria-label="Rich text formatting">
+      <div className="notiva-scrollbar sticky top-[3.1rem] z-20 flex items-center overflow-x-auto border-b bg-background/90 px-2 py-2 shadow-sm backdrop-blur-sm" role="toolbar" aria-label="Rich text formatting">
         <label className="sr-only" htmlFor="editor-heading">Text style</label>
         <select
           id="editor-heading"
@@ -99,6 +99,16 @@ export function EditorToolbar({ editor, imageUpload }: EditorToolbarProps) {
             <DropdownMenuItem onSelect={() => editor.chain().focus().toggleBlockquote().run()}><Quote />Block quote</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => editor.chain().focus().setHorizontalRule().run()}><Minus />Divider</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}><Table2 />Insert table</DropdownMenuItem>
+            {editor.isActive("table") && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem disabled={!editor.can().addRowAfter()} onSelect={() => editor.chain().focus().addRowAfter().run()}>Add row below</DropdownMenuItem>
+                <DropdownMenuItem disabled={!editor.can().deleteRow()} onSelect={() => editor.chain().focus().deleteRow().run()}>Delete row</DropdownMenuItem>
+                <DropdownMenuItem disabled={!editor.can().addColumnAfter()} onSelect={() => editor.chain().focus().addColumnAfter().run()}>Add column right</DropdownMenuItem>
+                <DropdownMenuItem disabled={!editor.can().deleteColumn()} onSelect={() => editor.chain().focus().deleteColumn().run()}>Delete column</DropdownMenuItem>
+                <DropdownMenuItem disabled={!editor.can().deleteTable()} className="text-destructive focus:text-destructive" onSelect={() => editor.chain().focus().deleteTable().run()}>Delete table</DropdownMenuItem>
+              </>
+            )}
             <DropdownMenuSeparator />
             <DropdownMenuItem disabled={!editor.can().undo()} onSelect={() => editor.chain().focus().undo().run()}><Undo2 />Undo</DropdownMenuItem>
             <DropdownMenuItem disabled={!editor.can().redo()} onSelect={() => editor.chain().focus().redo().run()}><Redo2 />Redo</DropdownMenuItem>

@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           sidebarVisible={sidebarVisible}
           onToggleSidebar={toggleSidebar}
         />
-        <main className={cn("notiva-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto px-4 sm:px-6 lg:px-10", isEditorRoute ? "py-3 sm:py-4 lg:py-4" : "py-8")}>{children}</main>
+        <main className={cn("notiva-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto px-4 sm:px-6 lg:px-10", isEditorRoute ? "py-3 sm:py-4 lg:py-4" : "py-4 sm:py-8")}>{children}</main>
       </div>
     </div>
     </AppShellProvider>

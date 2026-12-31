@@ -12,15 +12,24 @@ type NotesSortProps = {
   sort: NoteSort;
 };
 
+const mobileSortLabels: Record<NoteSort, string> = {
+  UPDATED_DESC: "Updated",
+  UPDATED_ASC: "Oldest edit",
+  CREATED_DESC: "Newest",
+  CREATED_ASC: "Oldest",
+  TITLE_ASC: "A–Z",
+  TITLE_DESC: "Z–A",
+};
+
 export function NotesSort({ onSortChange, sort }: NotesSortProps) {
-  const selectedLabel = noteSortOptions.find((option) => option.value === sort)?.label ?? "Sort";
+  const mobileLabel = mobileSortLabels[sort] ?? "Sort";
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="h-11 min-w-0 flex-1 gap-2 bg-background px-3 sm:h-10 sm:flex-none">
           <ArrowDownUp aria-hidden="true" />
-          <span className="truncate sm:hidden">{selectedLabel}</span>
+          <span className="truncate sm:hidden">{mobileLabel}</span>
           <span className="hidden sm:inline">Sort</span>
         </Button>
       </DropdownMenuTrigger>

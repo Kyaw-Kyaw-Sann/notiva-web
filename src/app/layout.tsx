@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { AppProviders } from "@/providers/app-providers";
@@ -32,11 +32,24 @@ export const metadata: Metadata = {
     title: "Notiva — Notes, writing, and ideas in one workspace",
     description: "Capture, organize, and develop ideas in a focused notes workspace.",
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Notiva",
+  },
   twitter: {
     card: "summary_large_image",
     title: "Notiva — Notes, writing, and ideas in one workspace",
     description: "Capture, organize, and develop ideas in a focused notes workspace.",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f9f9fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1b29" },
+  ],
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

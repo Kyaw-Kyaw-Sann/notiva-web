@@ -24,6 +24,12 @@ export default function OAuthCallbackPage() {
     const query = new URLSearchParams(window.location.search);
     const fragment = new URLSearchParams(window.location.hash.slice(1));
     const accessToken = fragment.get("access_token");
+    const refreshToken = fragment.get("refresh_token");
+    const expiresInRaw = fragment.get("expires_in");
+    const parsedExpiresIn = expiresInRaw ? Number(expiresInRaw) : null;
+    const expiresIn = parsedExpiresIn !== null && Number.isFinite(parsedExpiresIn) && parsedExpiresIn > 0
+      ? parsedExpiresIn
+      : null;
 
     window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
 
@@ -41,7 +47,7 @@ export default function OAuthCallbackPage() {
       }
 
       try {
-        await completeOAuth(accessToken);
+        await completeOAuth(accessToken, refreshToken, expiresIn);
         router.replace("/notes");
       } catch (error) {
         setErrorMessage(normalizeApiError(error).message);

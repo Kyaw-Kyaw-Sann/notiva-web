@@ -69,16 +69,13 @@ export function NotesDashboard({ view }: NotesDashboardProps) {
   }, [pathname, router, searchParams]);
 
   return (
-    <section className="mx-auto w-full max-w-7xl">
-      <div className="mb-7 space-y-4">
+    <section className="mx-auto w-full max-w-7xl pb-20 sm:pb-0">
+      <div className="mb-4 space-y-3 sm:mb-7 sm:space-y-4">
         <div className="flex items-center justify-between gap-3 xl:hidden">
           <div className="flex min-w-0 items-center gap-2">
             <h1 className="truncate text-2xl font-semibold tracking-tight sm:text-3xl">{content.title}</h1>
             {notesPage && !isLoading && <span className="shrink-0 rounded-lg bg-surface-muted px-2 py-1 text-xs font-medium text-muted-foreground">{notesPage.totalElements}</span>}
           </div>
-          <Button asChild size="icon" className="size-11 shrink-0 sm:hidden">
-            <Link href="/notes/new" aria-label="Create a new note"><Plus aria-hidden="true" /></Link>
-          </Button>
         </div>
 
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
@@ -86,7 +83,7 @@ export function NotesDashboard({ view }: NotesDashboardProps) {
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{content.title}</h1>
           {notesPage && !isLoading && <span className="rounded-lg bg-surface-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">{notesPage.totalElements} notes</span>}
         </div>
-        <div className="sticky top-0 z-20 -mx-4 flex w-auto flex-col gap-2 border-y bg-background/95 px-4 py-3 backdrop-blur-sm sm:static sm:mx-0 sm:w-full sm:flex-row sm:items-center sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none xl:w-auto">
+        <div className="sticky top-0 z-20 -mx-4 flex w-auto flex-col gap-2 border-y bg-background/95 px-4 py-2 backdrop-blur-sm sm:static sm:mx-0 sm:w-full sm:flex-row sm:items-center sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none xl:w-auto">
           {view !== "trash" && (
             <>
               <NotesSearch value={filters.query ?? ""} onChange={(query) => updateFilters({ query: query || undefined }, { replace: true })} />
@@ -139,6 +136,11 @@ export function NotesDashboard({ view }: NotesDashboardProps) {
               : <NotesList notes={notesPage.content} />}
           {view !== "trash" && <NotesPagination page={notesPage} onPageChange={(page) => updateFilters({ page }, { resetPage: false })} />}
         </>
+      )}
+      {view !== "trash" && (
+        <Button asChild size="icon" className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-30 size-14 rounded-full shadow-overlay sm:hidden">
+          <Link href="/notes/new" aria-label="Create a new note"><Plus className="size-6" aria-hidden="true" /></Link>
+        </Button>
       )}
     </section>
   );
