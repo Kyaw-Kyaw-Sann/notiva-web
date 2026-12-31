@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { PwaRegister } from "@/components/common/pwa-register";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/features/auth/components/auth-provider";
 import { QueryProvider } from "@/providers/query-provider";
@@ -16,6 +17,7 @@ export function AppProviders({ children }: AppProvidersProps) {
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <QueryProvider>
         <AuthProvider>{children}</AuthProvider>
+        <PwaRegister />
         <Toaster />
       </QueryProvider>
     </ThemeProvider>

@@ -16,7 +16,11 @@ type AuthContextValue = {
   status: AuthStatus;
   signIn: (credentials: LoginCredentials) => Promise<void>;
   signOut: () => Promise<void>;
-  completeOAuth: (accessToken: string) => Promise<void>;
+  completeOAuth: (
+    accessToken: string,
+    refreshToken?: string | null,
+    expiresIn?: number | null,
+  ) => Promise<void>;
   clearSession: () => void;
   updateUser: (user: AuthUser) => void;
 };
@@ -198,9 +202,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [redirectToLogin]);
 
   const completeOAuth = useCallback(
-    async (accessToken: string) => {
+    async (
+      accessToken: string,
+      refreshToken: string | null = null,
+      expiresIn: number | null = null,
+    ) => {
       const user = await getCurrentUser(accessToken);
-      establishSession({ accessToken, refreshToken: null, expiresAt: null, user });
+      const expiresAt = typeof expiresIn === "number" && Number.isFinite(expiresIn) && expiresIn > 0
+        ? Date.now() + expiresIn
+        : null;
+      establishSession({ accessToken, refreshToken, expiresAt, user });
     },
     [establishSession],
   );

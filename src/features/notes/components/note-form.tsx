@@ -179,9 +179,9 @@ export function NoteForm({ note }: { note?: Note }) {
       {submitError && <div className="mb-5 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive" role="alert">{submitError}</div>}
 
       <div className={cn(note && assistantPanel && "xl:grid xl:grid-cols-[minmax(0,1fr)_23rem] xl:items-start xl:gap-5")}>
-      <div className={cn("min-w-0 overflow-hidden rounded-xl border shadow-card transition-colors", noteBackgroundClasses[backgroundColor ?? "DEFAULT"])}>
-        <div className="border-b bg-background/65 px-4 py-3 backdrop-blur-sm sm:px-5">
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(7rem,10rem)_auto] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_12rem_auto] sm:gap-3">
+      <div className={cn("min-w-0 overflow-x-clip rounded-xl border shadow-card transition-colors", noteBackgroundClasses[backgroundColor ?? "DEFAULT"])}>
+        <div className="rounded-t-xl border-b bg-background/65 px-4 py-3 backdrop-blur-sm sm:px-5">
+          <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_12rem_auto] sm:items-center sm:gap-3">
             <div className="min-w-0">
               <Label htmlFor="note-title" className="sr-only">Note title</Label>
               <Input
@@ -194,21 +194,23 @@ export function NoteForm({ note }: { note?: Note }) {
                 {...form.register("title")}
               />
             </div>
-            <div className="min-w-0">
-              <Label htmlFor="note-category" className="sr-only">Category</Label>
-              <select
-                id="note-category"
-                className="h-9 w-full min-w-0 rounded-lg border bg-surface px-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                value={categoryId ?? ""}
-                disabled={categoriesLoading || isCreating}
-                onChange={(event) => form.setValue("categoryId", event.target.value ? Number(event.target.value) : null, { shouldDirty: true, shouldValidate: true })}
-                aria-invalid={Boolean(form.formState.errors.categoryId)}
-              >
-                <option value="">Uncategorized</option>
-                {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
-              </select>
+            <div className="flex items-center gap-2 sm:contents">
+              <div className="min-w-0 flex-1">
+                <Label htmlFor="note-category" className="sr-only">Category</Label>
+                <select
+                  id="note-category"
+                  className="h-9 w-full min-w-0 rounded-lg border bg-surface px-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                  value={categoryId ?? ""}
+                  disabled={categoriesLoading || isCreating}
+                  onChange={(event) => form.setValue("categoryId", event.target.value ? Number(event.target.value) : null, { shouldDirty: true, shouldValidate: true })}
+                  aria-invalid={Boolean(form.formState.errors.categoryId)}
+                >
+                  <option value="">Uncategorized</option>
+                  {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+                </select>
+              </div>
+              <NoteBackgroundPicker value={backgroundColor ?? "DEFAULT"} disabled={isCreating} onChange={(value) => form.setValue("backgroundColor", value, { shouldDirty: true, shouldValidate: true })} />
             </div>
-            <NoteBackgroundPicker value={backgroundColor ?? "DEFAULT"} disabled={isCreating} onChange={(value) => form.setValue("backgroundColor", value, { shouldDirty: true, shouldValidate: true })} />
           </div>
           {(form.formState.errors.title || form.formState.errors.categoryId) && <p className="mt-2 text-xs text-destructive" role="alert">{form.formState.errors.title?.message ?? form.formState.errors.categoryId?.message}</p>}
         </div>
@@ -234,8 +236,13 @@ export function NoteForm({ note }: { note?: Note }) {
         )}
 
         {note && (
-          <footer className="flex flex-col gap-1 border-t bg-background/45 px-5 py-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <span>Last updated {formatNoteUpdatedAt(note.updatedAt)}</span>
+          <footer className="flex flex-col gap-1.5 rounded-b-xl border-t bg-background/45 px-5 py-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:block">
+              <span>Last updated {formatNoteUpdatedAt(note.updatedAt)}</span>
+              <div className="sm:hidden">
+                <SaveStatus error={autosave.error} hasUnsavedChanges={hasUnsavedChanges} onRetry={() => void autosave.saveNow()} status={autosave.status} />
+              </div>
+            </div>
             <span aria-label={`${wordCount} words and ${characterCount} characters`}>
               {wordCount.toLocaleString()} words <span aria-hidden="true">·</span> {characterCount.toLocaleString()} characters
             </span>

@@ -51,7 +51,7 @@ function ChangePasswordForm() {
       <p className="mt-1 text-xs leading-5 text-muted-foreground">Use your current password to set a new password.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <PasswordField id="current-password" label="Current password" error={form.formState.errors.currentPassword?.message} registration={form.register("currentPassword")} />
-        <div />
+        <div className="hidden sm:block" />
         <PasswordField id="new-password" label="New password" error={form.formState.errors.newPassword?.message} registration={form.register("newPassword")} />
         <PasswordField id="confirm-password" label="Confirm new password" error={form.formState.errors.confirmPassword?.message} registration={form.register("confirmPassword")} />
       </div>

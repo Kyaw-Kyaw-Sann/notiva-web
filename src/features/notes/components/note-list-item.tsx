@@ -19,7 +19,7 @@ const noteBackgroundClasses: Record<NoteBackgroundColor, string> = {
 export function NoteListItem({ note }: { note: Note }) {
   return (
     <article className={cn("rounded-xl border shadow-card", noteBackgroundClasses[note.backgroundColor])}>
-      <Link href={`/notes/${note.id}`} className="grid min-h-24 gap-3 rounded-xl px-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center" aria-label={`Open ${note.title}`}>
+      <Link href={`/notes/${note.id}`} className="grid min-h-20 gap-2 rounded-xl px-3.5 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-24 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-3 sm:px-4 sm:py-4" aria-label={`Open ${note.title}`}>
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2">
             <h2 className="truncate text-sm font-semibold">{note.title}</h2>
