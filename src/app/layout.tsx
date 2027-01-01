@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     title: "Notiva — Notes, writing, and ideas in one workspace",
     description: "Capture, organize, and develop ideas in a focused notes workspace.",
   },
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

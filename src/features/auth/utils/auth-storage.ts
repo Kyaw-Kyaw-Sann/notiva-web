@@ -31,7 +31,7 @@ function isAuthSession(value: unknown): value is AuthSession {
 
 export function readAuthSession(): AuthSession | null {
   try {
-    const storedSession = window.sessionStorage.getItem(AUTH_SESSION_KEY);
+    const storedSession = window.localStorage.getItem(AUTH_SESSION_KEY);
     if (!storedSession) return null;
 
     const parsedSession: unknown = JSON.parse(storedSession);
@@ -42,9 +42,9 @@ export function readAuthSession(): AuthSession | null {
 }
 
 export function writeAuthSession(session: AuthSession) {
-  window.sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+  window.localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
 }
 
 export function removeAuthSession() {
-  window.sessionStorage.removeItem(AUTH_SESSION_KEY);
+  window.localStorage.removeItem(AUTH_SESSION_KEY);
 }
